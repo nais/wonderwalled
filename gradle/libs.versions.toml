@@ -6,10 +6,10 @@ konfig = "1.6.10.0"
 kotlinter = "5.7.0"
 kotlin = "2.4.21"
 ktor = "3.6.1"
-logback = "1.6.7"
+logback = "1.6.8"
 logstash-encoder = "9.0"
 opentelemetry = "1.68.0"
-opentelemetry-ktor = "2.33.1-alpha"
+opentelemetry-ktor = "2.34.0-alpha"
 versions-plugin = "0.67.0"
 
 [libraries]
