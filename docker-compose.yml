@@ -10,7 +10,7 @@ services:
     ports:
       - "6379:6379"
   wonderwall:
-    image: ghcr.io/nais/wonderwall:latest
+    image: ghcr.io/nais/wonderwall:1
     ports:
       - "4000:4000"
     command: >
@@ -32,7 +32,7 @@ services:
       # This additional mapping allows the container to reach the mock-oauth2-server at 'localhost' through the host network, as well as allowing user agents to correctly resolve redirects.
       - localhost:host-gateway
   texas:
-    image: ghcr.io/nais/texas:latest
+    image: ghcr.io/nais/texas:1
     ports:
       - "3000:3000"
     environment:
