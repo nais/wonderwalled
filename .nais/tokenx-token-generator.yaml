@@ -4,7 +4,6 @@ metadata:
   name: "tokenx-token-generator"
   namespace: "nais"
 spec:
-  image: {{image}}
   port: 8080
   liveness:
     path: "/internal/is_alive"

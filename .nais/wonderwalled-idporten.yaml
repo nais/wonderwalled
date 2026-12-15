@@ -8,7 +8,6 @@ spec:
     inbound:
       rules:
         - application: wonderwalled-idporten
-  image: { { image } }
   port: 8080
   liveness:
     path: "/internal/is_alive"
