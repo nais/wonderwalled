@@ -39,25 +39,23 @@ jobs:
           dependency-graph: generate-and-submit
       - name: Build with Gradle
         run: ./gradlew clean ${{ matrix.module }}:build ${{ matrix.module }}:installDist
-      - uses: nais/platform-build-push-sign@ae0236075640e67d9df9222cd5acb6a10fe99a76 # ratchet:nais/platform-build-push-sign@main
-        id: build_push_sign
+      - name: Build, sign and push image
+        uses: nais/docker-build-push@588f76a6f45aeb1e75d5e8417ec6ef6d79b2b39f # ratchet:nais/docker-build-push@v0
+        id: docker-build-push
         with:
-          name: ${{ matrix.module }}
-          context: ./${{ matrix.module }}
-          dockerfile: ./${{ matrix.module }}/Dockerfile
-          google_service_account: gh-wonderwalled
-          multi-platform: true
-          push: true
-          workload_identity_provider: ${{ secrets.NAIS_IO_WORKLOAD_IDENTITY_PROVIDER }}
+          team: nais
+          docker_context: ./${{ matrix.module }}
+          image_suffix: ${{ matrix.module }}
+          platforms: linux/amd64,linux/arm64
       - uses: nais/setup@cc4e4226c3c8e819ded324ecd8608fd905347428 # ratchet:nais/setup@v1
         with:
           team: nais
       - name: Deploy to Nais
         env:
           RESOURCE: .nais/${{ matrix.module }}.yaml
-          IMAGE: ${{ steps.build_push_sign.outputs.tag }}
+          IMAGE: ${{ steps.docker-build-push.outputs.image }}
         run: |
           nais apply "$RESOURCE" \
             --environment dev-gcp \
-            --set "spec.image=${IMAGE:?Build did not produce an image tag}" \
+            --set "spec.image=${IMAGE:?Build did not produce an image reference}" \
             --wait
